@@ -1,0 +1,41 @@
+{
+  "sysTag": "// CONTACT_HUB_v1.0",
+  "name": "Santiago Patiño Torres",
+  "role": "Full Stack Developer · Junior",
+  "tags": ["WebDev"],
+  "links": [
+    {
+      "label": "GitHub",
+      "id": "SRC_REPO",
+      "desc": "Repositorios y proyectos de código",
+      "url": "https://github.com/SANTPT",
+      "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg",
+      "logoFilter": "invert(1) brightness(1.8) sepia(1) hue-rotate(95deg) saturate(4)",
+      "active": true,
+      "type": "link"
+    },
+    {
+      "label": "LinkedIn",
+      "id": "NET_PROFILE",
+      "desc": "Perfil profesional y experiencia laboral",
+      "url": "https://www.linkedin.com/in/ingsantpatino/",
+      "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg",
+      "logoFilter": "",
+      "active": true,
+      "type": "link"
+    },
+    {
+      "label": "Portfolio",
+      "id": "PRJ_SHOWCASE",
+      "desc": "Proyectos por categoría",
+      "url": null,
+      "logo": null,
+      "logoFilter": "",
+      "active": true,
+      "type": "portfolio",
+      "portfolios": [
+        { "category": "WebDev", "url": "#", "active": true }
+      ]
+    }
+  ]
+}

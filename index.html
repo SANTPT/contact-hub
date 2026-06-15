@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Santiago Patiño Torres · Contact Hub</title>
+  <meta name="description" content="Desarrollador Web Full Stack Junior · GitHub · LinkedIn · Portfolio">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #050f0a;
+      --bg-card:   #081208;
+      --bg-card-h: #0d1c0d;
+      --accent:    #00ff88;
+      --accent-dim:#00cc66;
+      --text-1:    #e8f5f0;
+      --text-2:    #7aad8f;
+      --text-3:    #2d5c3a;
+      --border:    rgba(0,255,136,0.12);
+      --border-h:  rgba(0,255,136,0.45);
+      --mono:      'Share Tech Mono', monospace;
+    }
+
+    body {
+      background: var(--bg);
+      font-family: var(--mono);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 1rem;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,255,136,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,255,136,0.04) 1px, transparent 1px);
+      background-size: 44px 44px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,0.6) 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .scan {
+      position: fixed;
+      left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(0,255,136,0.4), transparent);
+      animation: scan 6s linear infinite;
+      pointer-events: none;
+      z-index: 1;
+    }
+    @keyframes scan { 0% { top: -2px; } 100% { top: 100%; } }
+
+    .hud-corner {
+      position: fixed;
+      width: 20px; height: 20px;
+      border-color: var(--accent);
+      border-style: solid;
+      opacity: 0.3;
+      z-index: 1;
+    }
+    .hud-corner.tl { top: 14px; left: 14px; border-width: 1px 0 0 1px; }
+    .hud-corner.tr { top: 14px; right: 14px; border-width: 1px 1px 0 0; }
+    .hud-corner.bl { bottom: 14px; left: 14px; border-width: 0 0 1px 1px; }
+    .hud-corner.br { bottom: 14px; right: 14px; border-width: 0 1px 1px 0; }
+
+    .hub {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: 600px;
+    }
+
+    .hub-tag {
+      font-size: 10px;
+      color: var(--accent);
+      letter-spacing: 0.18em;
+      margin-bottom: 1.1rem;
+      opacity: 0.65;
+    }
+
+    .hub-name {
+      font-family: var(--mono);
+      font-size: 24px;
+      font-weight: normal;
+      color: var(--text-1);
+      letter-spacing: 0.08em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .hub-role {
+      font-size: 11px;
+      color: var(--accent);
+      margin: 0.5rem 0 0.9rem;
+      text-align: center;
+      opacity: 0.8;
+      letter-spacing: 0.1em;
+    }
+
+    .hub-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .tag {
+      font-size: 9px;
+      padding: 3px 10px;
+      border: 1px solid rgba(0,255,136,0.25);
+      color: rgba(0,255,136,0.65);
+      letter-spacing: 0.1em;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      margin-bottom: 2.5rem;
+    }
+
+    .divider-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(0,255,136,0.2), transparent);
+    }
+
+    .divider-dot {
+      width: 4px; height: 4px;
+      background: var(--accent);
+      transform: rotate(45deg);
+      opacity: 0.5;
+    }
+
+    .cards-grid {
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .card {
+      width: 158px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 1.75rem 1rem 1.25rem;
+      gap: 10px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s, transform 0.15s;
+      position: relative;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .card-top-line {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent-dim), transparent);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .card-corner {
+      position: absolute;
+      width: 8px; height: 8px;
+      border-color: var(--accent);
+      border-style: solid;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .card-corner.tl { top: 5px; left: 5px; border-width: 1px 0 0 1px; }
+    .card-corner.tr { top: 5px; right: 5px; border-width: 1px 1px 0 0; }
+    .card-corner.bl { bottom: 5px; left: 5px; border-width: 0 0 1px 1px; }
+    .card-corner.br { bottom: 5px; right: 5px; border-width: 0 1px 1px 0; }
+
+    .card:hover {
+      border-color: var(--border-h);
+      background: var(--bg-card-h);
+      transform: translateY(-3px);
+    }
+
+    .card:hover .card-top-line,
+    .card:hover .card-corner { opacity: 1; }
+    .card:active { transform: translateY(-1px); }
+
+    .card.disabled {
+      opacity: 0.3;
+      cursor: default;
+      pointer-events: none;
+    }
+
+    .card-logo-wrap {
+      width: 84px; height: 84px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .card-logo-wrap img {
+      width: 84px; height: 84px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .card-label {
+      font-size: 11px;
+      color: var(--text-1);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    .card-id {
+      font-size: 9px;
+      color: var(--text-3);
+      letter-spacing: 0.08em;
+    }
+
+    .card-arrow {
+      font-size: 12px;
+      color: var(--accent);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .card:hover .card-arrow { opacity: 1; }
+
+    .hub-footer {
+      font-size: 9px;
+      color: var(--text-3);
+      margin-top: 2.5rem;
+      letter-spacing: 0.1em;
+    }
+
+    /* Overlay */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.8);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .overlay.active { display: flex; }
+
+    .overlay-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-h);
+      padding: 1.75rem;
+      width: 100%;
+      max-width: 320px;
+      position: relative;
+    }
+
+    .overlay-title {
+      font-size: 10px;
+      color: var(--accent);
+      letter-spacing: 0.16em;
+      margin-bottom: 1.25rem;
+      opacity: 0.8;
+    }
+
+    .overlay-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .overlay-item:last-child { border-bottom: none; }
+
+    .overlay-cat {
+      font-size: 12px;
+      color: var(--text-1);
+      letter-spacing: 0.08em;
+    }
+
+    .overlay-link {
+      font-size: 9px;
+      color: var(--accent);
+      border: 1px solid rgba(0,255,136,0.3);
+      padding: 4px 12px;
+      text-decoration: none;
+      letter-spacing: 0.1em;
+      transition: background 0.15s;
+    }
+    .overlay-link:hover { background: rgba(0,255,136,0.08); }
+
+    .overlay-empty {
+      font-size: 10px;
+      color: var(--text-3);
+      text-align: center;
+      padding: 1rem 0;
+      letter-spacing: 0.1em;
+    }
+
+    .overlay-close {
+      position: absolute;
+      top: 12px; right: 14px;
+      background: none;
+      border: none;
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--text-2);
+      cursor: pointer;
+      letter-spacing: 0.1em;
+      transition: color 0.15s;
+    }
+    .overlay-close:hover { color: var(--text-1); }
+
+    @media (max-width: 480px) {
+      .hub-name { font-size: 18px; }
+      .card { width: 138px; padding: 1.4rem 0.75rem 1rem; }
+      .card-logo-wrap, .card-logo-wrap img { width: 70px; height: 70px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="scan"></div>
+  <div class="hud-corner tl"></div>
+  <div class="hud-corner tr"></div>
+  <div class="hud-corner bl"></div>
+  <div class="hud-corner br"></div>
+
+  <div class="hub">
+    <p class="hub-tag" id="sys-tag"></p>
+    <h1 class="hub-name" id="hub-name"></h1>
+    <p class="hub-role" id="hub-role"></p>
+    <div class="hub-tags" id="hub-tags"></div>
+    <div class="divider">
+      <div class="divider-line"></div>
+      <div class="divider-dot"></div>
+      <div class="divider-line"></div>
+    </div>
+    <div class="cards-grid" id="cards-grid"></div>
+    <p class="hub-footer">// click sobre cada nodo para acceder</p>
+  </div>
+
+  <div class="overlay" id="portfolio-overlay">
+    <div class="overlay-box">
+      <button class="overlay-close" id="overlay-close">[ x cerrar ]</button>
+      <p class="overlay-title">// PORTFOLIO_INDEX</p>
+      <div id="overlay-items"></div>
+    </div>
+  </div>
+
+  <script>
+    /* ─────────────────────────────────────────
+       EDITA AQUÍ TU CONTENIDO
+    ───────────────────────────────────────── */
+    const CONFIG = {
+      sysTag: "// CONTACT_HUB_v1.0",
+      name:   "Santiago Patiño Torres",
+      role:   "Full Stack Developer · Junior",
+      tags:   ["WebDev"],
+      links: [
+        {
+          label:      "GitHub",
+          id:         "SRC_REPO",
+          logo:       "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg",
+          logoFilter: "invert(1) brightness(1.8) sepia(1) hue-rotate(95deg) saturate(4)",
+          url:        "https://github.com/SANTPT",
+          active:     true,
+          type:       "link"
+        },
+        {
+          label:      "LinkedIn",
+          id:         "NET_PROFILE",
+          logo:       "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg",
+          logoFilter: "",
+          url:        "https://www.linkedin.com/in/ingsantpatino/",
+          active:     true,
+          type:       "link"
+        },
+        {
+          label:  "Portfolio",
+          id:     "PRJ_SHOWCASE",
+          logo:   null,
+          url:    null,
+          active: true,
+          type:   "portfolio",
+          portfolios: [
+            { category: "WebDev", url: "#", active: true }
+            /* Añade más cuando los tengas:
+            { category: "GIS",      url: "https://...", active: true  },
+            { category: "Security", url: "#",           active: false } */
+          ]
+        }
+      ]
+    };
+    /* ───────────────────────────────────────── */
+
+    const bookSvg = `<svg viewBox="0 0 84 104" width="84" height="84" xmlns="http://www.w3.org/2000/svg">
+      <rect x="8" y="4" width="74" height="100" rx="5" fill="#3d1f08" opacity="0.45"/>
+      <rect x="4" y="2" width="74" height="100" rx="5" fill="#6B3A2A" opacity="0.6"/>
+      <rect x="0" y="0" width="76" height="100" rx="5" fill="#C1693A"/>
+      <rect x="0" y="0" width="15" height="100" rx="4" fill="#8B3A1A"/>
+      <rect x="13" y="0" width="3" height="100" fill="#2e1008"/>
+      <rect x="21" y="13" width="44" height="6" rx="3" fill="#fff" opacity="0.18"/>
+      <rect x="21" y="26" width="34" height="6" rx="3" fill="#fff" opacity="0.18"/>
+      <rect x="21" y="39" width="40" height="6" rx="3" fill="#fff" opacity="0.18"/>
+      <rect x="21" y="63" width="44" height="22" rx="3" fill="#8B3A1A" opacity="0.45"/>
+      <polygon points="33,74 34.5,69.5 36,74 40.5,74 37,77 38.5,81.5 34.5,78.5 30.5,81.5 32,77 28.5,74" fill="#F4C542"/>
+      <polygon points="43,74 44.5,69.5 46,74 50.5,74 47,77 48.5,81.5 44.5,78.5 40.5,81.5 42,77 38.5,74" fill="#F4C542"/>
+      <polygon points="53,74 54.5,69.5 56,74 60.5,74 57,77 58.5,81.5 54.5,78.5 50.5,81.5 52,77 48.5,74" fill="#F4C542"/>
+    </svg>`;
+
+    document.getElementById('sys-tag').textContent  = CONFIG.sysTag;
+    document.getElementById('hub-name').textContent = CONFIG.name;
+    document.getElementById('hub-role').textContent = CONFIG.role;
+
+    CONFIG.tags.forEach(t => {
+      const s = document.createElement('span');
+      s.className = 'tag';
+      s.textContent = t;
+      document.getElementById('hub-tags').appendChild(s);
+    });
+
+    const overlay     = document.getElementById('portfolio-overlay');
+    const overlayItems = document.getElementById('overlay-items');
+
+    document.getElementById('overlay-close').onclick = () => overlay.classList.remove('active');
+    overlay.addEventListener('click', e => { if (e.target === overlay) overlay.classList.remove('active'); });
+
+    function openPortfolio(portfolios) {
+      const active = portfolios.filter(p => p.active);
+      if (active.length === 1) { window.open(active[0].url, '_blank'); return; }
+      overlayItems.innerHTML = '';
+      if (!active.length) {
+        overlayItems.innerHTML = `<p class="overlay-empty">// SIN ENTRADAS ACTIVAS</p>`;
+      } else {
+        active.forEach(p => {
+          const row = document.createElement('div');
+          row.className = 'overlay-item';
+          row.innerHTML = `<span class="overlay-cat">${p.category}</span>
+            <a class="overlay-link" href="${p.url}" target="_blank" rel="noopener">[ ACCEDER ]</a>`;
+          overlayItems.appendChild(row);
+        });
+      }
+      overlay.classList.add('active');
+    }
+
+    const grid = document.getElementById('cards-grid');
+    CONFIG.links.forEach(link => {
+      const card = document.createElement('div');
+      card.className = 'card' + (!link.active ? ' disabled' : '');
+      card.innerHTML = `
+        <div class="card-top-line"></div>
+        <div class="card-corner tl"></div>
+        <div class="card-corner tr"></div>
+        <div class="card-corner bl"></div>
+        <div class="card-corner br"></div>
+        <div class="card-logo-wrap">
+          ${link.logo
+            ? `<img src="${link.logo}" alt="${link.label}" style="filter:${link.logoFilter || ''}">`
+            : bookSvg}
+        </div>
+        <span class="card-label">${link.label}</span>
+        <span class="card-id">[${link.id}]</span>
+        <span class="card-arrow">&#8599;</span>`;
+
+      if (link.type === 'portfolio' && link.active) {
+        card.onclick = () => openPortfolio(link.portfolios);
+      } else if (link.type === 'link' && link.active) {
+        card.onclick = () => window.open(link.url, '_blank');
+      }
+      grid.appendChild(card);
+    });
+  </script>
+</body>
+</html>
